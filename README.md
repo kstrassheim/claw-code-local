@@ -189,7 +189,7 @@ GET /issues?filter=assigned     `kubectl exec openclaw-pod -- ls .fixer-locks/`
   doesn't permanently hold a repo.
 - **Coding agent**: same Node.js runtime as the chat bot, same
   rendered `~/.openclaw/openclaw.json` (MiniMax M3.1 Flash primary,
-  MiniMax M3 then Kimi K3 as chat fallbacks), same MCP servers and skills.
+  MiniMax M4, MiniMax M3, then Kimi K3 as chat fallbacks), same MCP servers and skills.
   The primary is also the runners' baseline: render-config writes it to
   `~/.openclaw/runner-model.default`, and every runner key nobody set with
   `agent-models` runs on it, never on whatever the chat was switched to.
