@@ -103,7 +103,7 @@ spec:
         app: claw-code
       annotations:
         # (Was checksum/tools-md, forcing a rollout so a subPath mount of the
-        # assembled TOOLS.md would refresh. render-config now assembles it from
+        # assembled TOOLS.md would refresh. render-config now writes it into AGENTS.md from
         # the mounted parts at start, so there is no stale single-file mount to
         # work around.)
     spec:
@@ -302,7 +302,10 @@ spec:
               mountPath: /template
             - name: render-scripts
               mountPath: /scripts
-            # The parts render-config assembles TOOLS.md from. It falls back to
+            # Carries sync-agents-md, which render-config runs.
+            - name: claw-scripts
+              mountPath: /opt/claw-scripts
+            # The parts render-config assembles the tools docs from. It falls back to
             # the image's copy under /usr/local/share/claw-tools when this is
             # absent, so a ConfigMap that fails to apply costs freshness, not
             # the whole document.
@@ -516,7 +519,7 @@ spec:
             # they mount as a directory and kubelet syncs them within ~a minute.
             - name: claw-scripts
               mountPath: /opt/claw-scripts
-            # The parts render-config assembles TOOLS.md from, and which the
+            # The parts render-config assembles the tools docs from, and which the
             # document cross-references by name ~40 times. Mounted under
             # workspace/tools rather than the root, which would shadow
             # AGENTS.md, IDENTITY.md and SOUL.md.
