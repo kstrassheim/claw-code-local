@@ -1,9 +1,9 @@
 ---
 # Namespace only.
 #
-# TOOLS.md is no longer built here. The documents live in builder/tools-md/,
+# The tools docs are not built here. The documents live in builder/tools-md/,
 # ship in the image AND as the claw-tools-parts ConfigMap, and render-config
-# assembles them into workspace/TOOLS.md at pod start using the ORDER file
+# writes them into workspace/AGENTS.md at pod start using the ORDER file
 # that travels with them.
 #
 # The previous arrangement assembled them in an ArgoCD pre-sync hook, which

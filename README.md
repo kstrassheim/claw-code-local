@@ -54,8 +54,8 @@ area is exactly what is wired in `builder/` and described in
 
 The full per-tool capability description lives in
 [`builder/tools-md/`](builder/tools-md/) — those `.md` files are
-concatenated, in the order given by `ORDER` beside them, into the
-`TOOLS.md` the agent reads. They ship twice: baked into the image, and
+concatenated, in the order given by `ORDER` beside them, into a managed
+block in the `AGENTS.md` the agent reads. They ship twice: baked into the image, and
 as the `claw-tools-parts` ConfigMap which overlays them at runtime.
 `render-config` assembles the document at pod start from whichever is
 present, so a ConfigMap that fails to apply costs freshness rather than
@@ -67,7 +67,7 @@ leaving the agent with no capability list at all.
 builder/        Dockerfile, the runner scripts, and the ConfigMap
                 generator that ships them without an image rebuild
   tools-md/     TOOLS-*.md capability docs + ORDER (assembled into
-                the TOOLS.md the agent reads)
+                the AGENTS.md the agent reads)
   heartbeat-issue-tick.py   Issue-solver planner
   cron-issue-spawn.sh       Issue-solver spawner
   fixer-runner.sh           Issue-solver runner
@@ -561,8 +561,10 @@ That ordering is deliberate and gives three properties:
   brand-new script; the image catches up at the next bump.
 
 The tools documents work the same way, with one difference: they are
-assembled into a single `TOOLS.md` by `render-config` at pod start, so
-they land on the next **restart** rather than the next tick.
+written into one marked block of `AGENTS.md` by `render-config` at pod
+start, so they land on the next **restart** rather than the next tick.
+(openclaw retired `TOOLS.md` and no longer loads it.) The rest of
+`AGENTS.md` belongs to the agent and is left alone.
 
 ### The trap: a new file under `builder/`
 
